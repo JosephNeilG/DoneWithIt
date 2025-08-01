@@ -1,15 +1,29 @@
 import {
+  useWindowDimensions,
   SafeAreaView,
   StyleSheet,
-  Button,
   Platform,
   StatusBar,
+  View,
 } from "react-native";
+import { useDeviceOrientation } from "@react-native-community/hooks";
 
 export default function App() {
+  // return updated fontScale, scale, height, width on different orientations.
+  console.log(useWindowDimensions());
+
+  // returns "landscape" or "portrait"
+  const orientation = useDeviceOrientation();
+
   return (
     <SafeAreaView style={styles.container}>
-      <Button title="Click me" style={styles.button} />
+      <View
+        style={{
+          backgroundColor: "dodgerblue",
+          width: "100%",
+          height: orientation === "landscape" ? "100%" : "30%", // if landscape, take up full height (full screen).
+        }}
+      ></View>
     </SafeAreaView>
   );
 }
