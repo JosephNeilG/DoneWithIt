@@ -14,10 +14,7 @@ export default function App() {
       <View
         style={{
           backgroundColor: "dodgerblue",
-          // flexBasis: "100", // can map to width or height
-          // flexGrow: 1, // fill available space
-          width: 400,
-          flex: -1, // if overflowing, this can get shrunk to get items fit on screen
+          width: 100,
           height: 100,
         }}
       />
@@ -26,6 +23,9 @@ export default function App() {
           backgroundColor: "gold",
           width: 100,
           height: 100,
+          top: 20,
+          left: 20,
+          position: "absolute", // move component relative to parent and sibling if affected
         }}
       />
       <View
