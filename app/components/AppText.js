@@ -8,7 +8,7 @@ function AppText({ children }) {
 const styles = StyleSheet.create({
   text: {
     fontSize: 18,
-    fontFamily: Platform.OS === "android" ? "Roboto" : "Avenir", // platform specific font
+    fontFamily: Platform.OS === "android" ? "Roboto" : "Avenir",
   },
 });
 

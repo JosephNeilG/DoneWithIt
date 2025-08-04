@@ -1,18 +1,7 @@
-import { Text, View } from "react-native";
-
-import AppText from "./app/components/AppText";
+import { View } from "react-native";
+import AppButton from "./app/components/AppButton";
+import WelcomeScreen from "./app/screens/WelcomeScreen";
 
 export default function App() {
-  return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      {/* custom text component */}
-      <AppText>I love React Native!</AppText>
-    </View>
-  );
+  return <WelcomeScreen></WelcomeScreen>;
 }
