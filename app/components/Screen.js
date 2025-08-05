@@ -6,7 +6,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 function Screen({ children, style }) {
   return (
     <SafeAreaView style={[styles.screen, style]}>
-      <GestureHandlerRootView>{children}</GestureHandlerRootView>
+      <GestureHandlerRootView style={style}>{children}</GestureHandlerRootView>
     </SafeAreaView>
   );
 }
