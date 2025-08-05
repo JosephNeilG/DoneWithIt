@@ -6,8 +6,11 @@ import { Formik } from "formik";
 import * as Yup from "yup";
 import AppText from "../components/AppText";
 
+// Define form validation rules using Yup
 const validationSchema = Yup.object().shape({
+  // Email must be a valid email format and is required
   email: Yup.string().required().email().label("Email"),
+  // Password is required and must be at least 4 characters long
   password: Yup.string().required().min(4).label("Password"),
 });
 
@@ -20,6 +23,7 @@ export default function LoginScreen() {
         initialValues={{ email: "", password: "" }}
         // What happens when user submits form
         onSubmit={(values) => console.log(values)}
+        // Yup passes validation rules to Formik
         validationSchema={validationSchema}
       >
         {({ handleChange, handleSubmit, errors }) => (
