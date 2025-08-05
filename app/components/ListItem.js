@@ -7,8 +7,7 @@ import {
   TouchableHighlight,
 } from "react-native";
 import AppText from "./AppText";
-import Swipeable from "react-native-gesture-handler/Swipeable";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
+import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 
 import colors from "../config/colors";
 
@@ -21,22 +20,18 @@ function ListItem({
   renderRightActions,
 }) {
   return (
-    <GestureHandlerRootView>
-      <Swipeable renderRightActions={renderRightActions}>
-        <TouchableHighlight underlayColor={colors.light} onPress={onPress}>
-          <View style={styles.container}>
-            {ImageComponent}
-            {image && <Image style={styles.image} source={image} />}
-            <View style={styles.detailsContainer}>
-              <AppText style={styles.title}>{title}</AppText>
-              {subTitle && (
-                <AppText style={styles.subTitle}>{subTitle}</AppText>
-              )}
-            </View>
+    <Swipeable renderRightActions={renderRightActions}>
+      <TouchableHighlight underlayColor={colors.light} onPress={onPress}>
+        <View style={styles.container}>
+          {ImageComponent}
+          {image && <Image style={styles.image} source={image} />}
+          <View style={styles.detailsContainer}>
+            <AppText style={styles.title}>{title}</AppText>
+            {subTitle && <AppText style={styles.subTitle}>{subTitle}</AppText>}
           </View>
-        </TouchableHighlight>
-      </Swipeable>
-    </GestureHandlerRootView>
+        </View>
+      </TouchableHighlight>
+    </Swipeable>
   );
 }
 

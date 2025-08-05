@@ -1,9 +1,14 @@
 import React from "react";
 import Constants from "expo-constants";
 import { SafeAreaView, StyleSheet } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 function Screen({ children }) {
-  return <SafeAreaView style={styles.screen}>{children}</SafeAreaView>;
+  return (
+    <SafeAreaView style={styles.screen}>
+      <GestureHandlerRootView>{children}</GestureHandlerRootView>
+    </SafeAreaView>
+  );
 }
 
 const styles = StyleSheet.create({
