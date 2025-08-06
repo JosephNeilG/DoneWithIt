@@ -4,7 +4,7 @@ import AppTextInput from "../AppTextInput";
 import ErrorMessage from "./ErrorMessage";
 
 export default function AppFormField({ name, ...otherProps }) {
-  // Acces Formik helpers and state
+  // Access Formik helpers and state
   const { setFieldTouched, handleChange, errors, touched } = useFormikContext();
   return (
     <>
