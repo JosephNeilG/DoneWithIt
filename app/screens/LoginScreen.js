@@ -5,6 +5,7 @@ import * as Yup from "yup";
 import AppButton from "../components/AppButton";
 import AppFormField from "../components/AppFormField";
 import Screen from "../components/Screen";
+import SubmitButton from "../components/SubmitButton";
 
 // Define form validation rules using Yup
 const validationSchema = Yup.object().shape({
@@ -26,7 +27,7 @@ export default function LoginScreen() {
         // Yup passes validation rules to Formik
         validationSchema={validationSchema}
       >
-        {({ handleSubmit }) => (
+        {() => (
           <>
             <AppFormField
               autoCapitalize="none"
@@ -46,7 +47,7 @@ export default function LoginScreen() {
               secureTextEntry={true}
               textContentType="password"
             />
-            <AppButton title="Login" onPress={handleSubmit} />
+            <SubmitButton title="Login" />
           </>
         )}
       </Formik>
