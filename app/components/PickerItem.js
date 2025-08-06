@@ -1,11 +1,11 @@
 import { StyleSheet, TouchableOpacity } from "react-native";
 import React from "react";
-import AppText from "./AppText";
+import Text from "./Text";
 
 export default function PickerItem({ item, onPress }) {
   return (
     <TouchableOpacity onPress={onPress}>
-      <AppText style={styles.text}>{item.label}</AppText>
+      <Text style={styles.text}>{item.label}</Text>
     </TouchableOpacity>
   );
 }

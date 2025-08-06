@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
 import { useFormikContext } from "formik";
 
-import AppPicker from "../AppPicker";
+import Picker from "../Picker";
 import ErrorMessage from "./ErrorMessage";
 
 export default function AppFormPicker({
@@ -16,7 +16,7 @@ export default function AppFormPicker({
 
   return (
     <>
-      <AppPicker
+      <Picker
         items={items}
         numberOfColumns={numberOfColumns}
         onSelectItem={(item) => setFieldValue(name, item)} // update field named name with the selected item.

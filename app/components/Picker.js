@@ -10,7 +10,7 @@ import {
 import { useState } from "react";
 
 import defaultStyles from "../config/styles";
-import AppText from "./AppText";
+import Text from "./Text";
 import Screen from "./Screen";
 import PickerItem from "./PickerItem";
 
@@ -39,11 +39,9 @@ export default function AppPicker({
             />
           )}
           {selectedItem ? (
-            <AppText style={styles.selectedItemText}>
-              {selectedItem.label}
-            </AppText>
+            <Text style={styles.selectedItemText}>{selectedItem.label}</Text>
           ) : (
-            <AppText style={styles.placeholder}>{placeholder}</AppText>
+            <Text style={styles.placeholder}>{placeholder}</Text>
           )}
           <MaterialCommunityIcons
             name="chevron-down"
