@@ -9,22 +9,20 @@ import ListItemDeleteAction from "../components/ListItemDeleteAction";
 const initialMessages = [
   {
     id: 1,
-    title:
-      "Long Title Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut posuere ligula vel ante ultricies, nec interdum justo efficitur. Aliquam fringilla massa ut tellus lacinia",
-    description:
-      "Long Subtitle Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut posuere ligula vel ante ultricies, nec interdum justo efficitur. Aliquam fringilla massa ut tellus lacinia",
+    title: "Kyle De Jesus",
+    description: "Magkano yan yah?",
     image: require("../assets/joseph.jpg"),
   },
   {
     id: 2,
-    title: "T2",
-    description: "D2",
+    title: "Rod Alvin Cudiamat",
+    description: "Free shipping idol?",
     image: require("../assets/joseph.jpg"),
   },
   {
     id: 3,
-    title: "T3",
-    description: "D3",
+    title: "Kahit Sino",
+    description: "Ewan qouh",
     image: require("../assets/joseph.jpg"),
   },
 ];
