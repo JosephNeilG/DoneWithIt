@@ -1,10 +1,8 @@
 import { Image, Platform, StyleSheet } from "react-native";
 import * as Yup from "yup";
 
-import AppForm from "../components/AppForm";
-import AppFormField from "../components/AppFormField";
 import Screen from "../components/Screen";
-import SubmitButton from "../components/SubmitButton";
+import { AppForm, AppFormField, SubmitButton } from "../components/forms";
 
 // Define form validation rules using Yup
 const validationSchema = Yup.object().shape({
