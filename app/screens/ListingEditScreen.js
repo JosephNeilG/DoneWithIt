@@ -8,6 +8,7 @@ import {
   SubmitButton,
 } from "../components/forms";
 import Screen from "../components/Screen";
+import CategoryPickerItem from "../components/CategoryPickerItem";
 
 // Define validation rules for each form field
 const validationSchema = Yup.object().shape({
@@ -47,6 +48,7 @@ export default function ListingEditScreen() {
         <AppFormPicker
           items={categories}
           name="category"
+          PickerItemComponent={CategoryPickerItem}
           placeholder="Category"
           width="50%"
         />

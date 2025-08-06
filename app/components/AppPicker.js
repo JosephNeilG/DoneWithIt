@@ -18,6 +18,7 @@ export default function AppPicker({
   icon,
   items,
   onSelectItem,
+  PickerItemComponent = PickerItem, // Allows consumers to customize how it's rendered.
   selectedItem,
   placeholder,
   width = "100%",
@@ -57,7 +58,8 @@ export default function AppPicker({
             data={items}
             keyExtractor={(item) => item.value.toString()}
             renderItem={({ item }) => (
-              <PickerItem
+              // Render each item using the passed-in PickerItemComponent
+              <PickerItemComponent
                 label={item.label}
                 onPress={() => {
                   setModalVisible(false);

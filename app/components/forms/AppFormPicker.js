@@ -4,7 +4,13 @@ import { useFormikContext } from "formik";
 import AppPicker from "../AppPicker";
 import ErrorMessage from "./ErrorMessage";
 
-export default function AppFormPicker({ items, name, placeholder, width }) {
+export default function AppFormPicker({
+  items,
+  name,
+  PickerItemComponent,
+  placeholder,
+  width,
+}) {
   const { errors, setFieldValue, touched, values } = useFormikContext();
 
   return (
@@ -12,6 +18,7 @@ export default function AppFormPicker({ items, name, placeholder, width }) {
       <AppPicker
         items={items}
         onSelectItem={(item) => setFieldValue(name, item)} // update field named name with the selected item.
+        PickerItemComponent={PickerItemComponent} // Forwards PickerItemComponent to AppPicker so it can be customized.
         placeholder={placeholder}
         selectedItem={values[name]} // Shows currently selected item based on Formik's values.
         width={width}
