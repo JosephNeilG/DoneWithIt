@@ -23,5 +23,3 @@ export default function Icon({
     </View>
   );
 }
-
-const styles = StyleSheet.create({});

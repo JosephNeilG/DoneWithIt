@@ -17,6 +17,7 @@ import PickerItem from "./PickerItem";
 export default function AppPicker({
   icon,
   items,
+  numberOfColumns = 1,
   onSelectItem,
   PickerItemComponent = PickerItem, // Allows consumers to customize how it's rendered.
   selectedItem,
@@ -57,9 +58,11 @@ export default function AppPicker({
           <FlatList
             data={items}
             keyExtractor={(item) => item.value.toString()}
+            numColumns={numberOfColumns}
             renderItem={({ item }) => (
               // Render each item using the passed-in PickerItemComponent
               <PickerItemComponent
+                item={item}
                 label={item.label}
                 onPress={() => {
                   setModalVisible(false);

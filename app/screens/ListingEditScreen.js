@@ -19,9 +19,40 @@ const validationSchema = Yup.object().shape({
 });
 
 const categories = [
-  { label: "Furniture", value: 1 },
-  { label: "Clothing", value: 2 },
-  { label: "Camera", value: 3 },
+  {
+    label: "Furniture",
+    value: 1,
+    backgroundColor: "#F57466",
+    icon: "floor-lamp",
+  },
+  { label: "Cars", value: 2, backgroundColor: "#F89E53", icon: "car" },
+  { label: "Cameras", value: 3, backgroundColor: "#FDD04F", icon: "camera" },
+  { label: "Games", value: 4, backgroundColor: "#63CC88", icon: "cards" },
+  {
+    label: "Clothing",
+    value: 5,
+    backgroundColor: "#59BEBB",
+    icon: "shoe-heel",
+  },
+  { label: "Sports", value: 6, backgroundColor: "#59A6F0", icon: "basketball" },
+  {
+    label: "Movies & Music",
+    value: 7,
+    backgroundColor: "#507FE9",
+    icon: "headphones",
+  },
+  {
+    label: "Books",
+    value: 8,
+    backgroundColor: "#9D72E8",
+    icon: "book-open-blank-variant",
+  },
+  {
+    label: "Other",
+    value: 9,
+    backgroundColor: "#798CA3",
+    icon: "application-outline",
+  },
 ];
 
 export default function ListingEditScreen() {
@@ -48,6 +79,7 @@ export default function ListingEditScreen() {
         <AppFormPicker
           items={categories}
           name="category"
+          numberOfColumns={3}
           PickerItemComponent={CategoryPickerItem}
           placeholder="Category"
           width="50%"
