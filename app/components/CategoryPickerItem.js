@@ -1,13 +1,13 @@
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, TouchableOpacity } from "react-native";
 import Icon from "./Icon";
 import Text from "./Text";
 
 export default function CategoryPickerItem({ item, onPress }) {
   return (
-    <View style={styles.container}>
+    <TouchableOpacity style={styles.container} onPress={onPress}>
       <Icon backgroundColor={item.backgroundColor} name={item.icon} size={75} />
       <Text style={styles.label}>{item.label}</Text>
-    </View>
+    </TouchableOpacity>
   );
 }
 
