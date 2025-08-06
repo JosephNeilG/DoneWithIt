@@ -9,8 +9,10 @@ import ListItemDeleteAction from "../components/ListItemDeleteAction";
 const initialMessages = [
   {
     id: 1,
-    title: "T1",
-    description: "D1",
+    title:
+      "Long Title Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut posuere ligula vel ante ultricies, nec interdum justo efficitur. Aliquam fringilla massa ut tellus lacinia",
+    description:
+      "Long Subtitle Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut posuere ligula vel ante ultricies, nec interdum justo efficitur. Aliquam fringilla massa ut tellus lacinia",
     image: require("../assets/joseph.jpg"),
   },
   {
