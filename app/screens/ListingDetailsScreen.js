@@ -1,13 +1,13 @@
-import React from "react";
 import { View, Image, StyleSheet } from "react-native";
 import Text from "../components/Text";
 
 import ListItem from "../components/ListItem";
 import colors from "../config/colors";
+import Screen from "../components/Screen";
 
 function ListingDetailsScreen(props) {
   return (
-    <View>
+    <Screen>
       <Image style={styles.image} source={require("../assets/jacket.jpg")} />
       <View style={styles.detailsContainer}>
         <Text style={styles.title}>Red jacket for sale</Text>
@@ -20,7 +20,7 @@ function ListingDetailsScreen(props) {
           />
         </View>
       </View>
-    </View>
+    </Screen>
   );
 }
 
