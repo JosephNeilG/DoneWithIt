@@ -12,13 +12,13 @@ function ListingDetailsScreen(props) {
       <View style={styles.detailsContainer}>
         <Text style={styles.title}>Red jacket for sale</Text>
         <Text style={styles.price}>$100</Text>
-        <View style={styles.userContainer}>
-          <ListItem
-            image={require("../assets/joseph.jpg")}
-            title="Joseph Neil Gapuz"
-            subTitle="5 Listings"
-          />
-        </View>
+      </View>
+      <View style={styles.userContainer}>
+        <ListItem
+          image={require("../assets/joseph.jpg")}
+          title="Joseph Neil Gapuz"
+          subTitle="5 Listings"
+        />
       </View>
     </Screen>
   );
@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
   userContainer: {
-    marginVertical: 40,
+    marginVertical: 30,
   },
 });
 export default ListingDetailsScreen;
