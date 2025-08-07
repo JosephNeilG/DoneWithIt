@@ -20,16 +20,36 @@ const categories = [
     backgroundColor: "#F57466",
     icon: "floor-lamp",
   },
-  { label: "Cars", value: 2, backgroundColor: "#F89E53", icon: "car" },
-  { label: "Cameras", value: 3, backgroundColor: "#FDD04F", icon: "camera" },
-  { label: "Games", value: 4, backgroundColor: "#63CC88", icon: "cards" },
+  {
+    label: "Cars",
+    value: 2,
+    backgroundColor: "#F89E53",
+    icon: "car",
+  },
+  {
+    label: "Cameras",
+    value: 3,
+    backgroundColor: "#FDD04F",
+    icon: "camera",
+  },
+  {
+    label: "Games",
+    value: 4,
+    backgroundColor: "#63CC88",
+    icon: "cards",
+  },
   {
     label: "Clothing",
     value: 5,
     backgroundColor: "#59BEBB",
     icon: "shoe-heel",
   },
-  { label: "Sports", value: 6, backgroundColor: "#59A6F0", icon: "basketball" },
+  {
+    label: "Sports",
+    value: 6,
+    backgroundColor: "#59A6F0",
+    icon: "basketball",
+  },
   {
     label: "Movies & Music",
     value: 7,
@@ -60,7 +80,16 @@ export default function ListingEditScreen() {
           description: "",
           category: null,
         }}
-        onSubmit={(values) => console.log(values)}
+        onSubmit={(values) => {
+          const finalValue = {
+            ...values,
+            category: {
+              label: values.category.label,
+              value: values.category.value,
+            },
+          };
+          console.log(finalValue);
+        }}
         validationSchema={validationSchema}
       >
         <FormField maxLength={255} name="title" placeholder="Title" />

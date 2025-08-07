@@ -1,4 +1,4 @@
-import { StyleSheet, TouchableOpacity } from "react-native";
+import { Platform, StyleSheet, TouchableOpacity } from "react-native";
 import Icon from "./Icon";
 import Text from "./Text";
 
@@ -21,5 +21,6 @@ const styles = StyleSheet.create({
   label: {
     marginTop: 5,
     textAlign: "center",
+    fontSize: Platform.OS === "ios" ? 17 : 18,
   },
 });
