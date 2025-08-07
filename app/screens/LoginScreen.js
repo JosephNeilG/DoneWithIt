@@ -4,14 +4,20 @@ import * as Yup from "yup";
 import Screen from "../components/Screen";
 import { Form, FormField, SubmitButton } from "../components/forms";
 
-// Define form validation rules using Yup
+/**
+ * DOCU: Validation schema for the login form using Yup.
+ * - Ensures email is valid and required.
+ * - Ensures password is at least characters and required.
+ */
 const validationSchema = Yup.object().shape({
-  // Email must be a valid email format and is required
   email: Yup.string().required().email().label("Email"),
-  // Password is required and must be at least 4 characters long
   password: Yup.string().required().min(4).label("Password"),
 });
 
+/**
+ * DOCU: This function renders the login screen with email and password fields,
+ * using validation schema and custom reusable components.
+ */
 export default function LoginScreen() {
   return (
     <Screen style={styles.container}>

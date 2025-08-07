@@ -1,10 +1,13 @@
-import React from "react";
 import { Image, StyleSheet, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import colors from "../config/colors";
 
-function ViewImageScreen(props) {
+/**
+ * DOCU: This function renders a screen that displays the listing image
+ * with two action buttons, a close and delete icon.
+ */
+export default function ViewImageScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.closeIcon}>
@@ -46,5 +49,3 @@ const styles = StyleSheet.create({
     height: "100%",
   },
 });
-
-export default ViewImageScreen;

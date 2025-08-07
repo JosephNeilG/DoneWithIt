@@ -1,6 +1,7 @@
 import { Platform } from "react-native";
 import colors from "./colors";
 
+/** Global theme configuration for consistent styling. */
 export default {
   colors,
   text: {

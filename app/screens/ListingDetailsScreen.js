@@ -1,11 +1,15 @@
 import { View, Image, StyleSheet } from "react-native";
-import Text from "../components/Text";
 
-import ListItem from "../components/ListItem";
 import colors from "../config/colors";
+import Text from "../components/Text";
+import ListItem from "../components/ListItem";
 import Screen from "../components/Screen";
 
-function ListingDetailsScreen(props) {
+/**
+ * DOCU: This function renders the listing details screen.
+ * It displays the product image, title, price, and seller information.
+ */
+export default function ListingDetailsScreen() {
   return (
     <Screen>
       <Image style={styles.image} source={require("../assets/jacket.jpg")} />
@@ -46,4 +50,3 @@ const styles = StyleSheet.create({
     marginVertical: 30,
   },
 });
-export default ListingDetailsScreen;

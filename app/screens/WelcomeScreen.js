@@ -1,8 +1,12 @@
-import React from "react";
 import { Image, ImageBackground, StyleSheet, Text, View } from "react-native";
+
 import Button from "../components/Button";
 
-function WelcomeScreen(props) {
+/**
+ * DOCU: This function renders the welcome screen with a background image, logo,
+ * and two action buttons for login and registration.
+ */
+export default function WelcomeScreen() {
   return (
     <ImageBackground
       blurRadius={10}
@@ -46,5 +50,3 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
   },
 });
-
-export default WelcomeScreen;

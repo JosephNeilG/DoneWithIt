@@ -1,4 +1,3 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {
   Button,
   FlatList,
@@ -7,6 +6,7 @@ import {
   StyleSheet,
   View,
 } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useState } from "react";
 
 import defaultStyles from "../config/styles";
@@ -14,6 +14,19 @@ import Text from "./Text";
 import Screen from "./Screen";
 import PickerItem from "./PickerItem";
 
+/**
+ * DOCU: This function renders a customizable dropdown picker that opens a modal list of selectable items.
+ * Supports custom icons, multi-column layout, and custom item render components.
+ * @param {string} icon Optional icon displayed in each picker item.
+ * @param {Array} items Array of items to display in the modal list.
+ * @param {number} numberOfColumns Number of columns in the FlatList. Defaults to 1.
+ * @param {function} onSelectItem Callback when an item is selected.
+ * @param {JSX.Element} PickerItemComponent custom component to render each item. Defaults to PickerItem component.
+ * @param {Object} selectedItem The currently selected item.
+ * @param {string} placeholder Text shown when no item is selected.
+ * @param {string | number} width Width of the picker container. Defaults to 100%.
+ * @returns {JSX.Element} A picker component with modal item selection.
+ */
 export default function AppPicker({
   icon,
   items,
@@ -28,8 +41,10 @@ export default function AppPicker({
 
   return (
     <>
+      {/* Toggle modal visibility on picker press */}
       <Pressable onPress={() => setModalVisible(true)}>
         <View style={[styles.container, { width: width }]}>
+          {/* If icon is provided, show inside picker box */}
           {icon && (
             <MaterialCommunityIcons
               name={icon}
@@ -38,6 +53,7 @@ export default function AppPicker({
               style={styles.icon}
             />
           )}
+          {/* If user selects an item, display its label; otherwise show placeholder */}
           {selectedItem ? (
             <Text style={styles.selectedItemText}>{selectedItem.label}</Text>
           ) : (
@@ -50,6 +66,7 @@ export default function AppPicker({
           />
         </View>
       </Pressable>
+      {/* Render modal with FlatList of options */}
       <Modal visible={modalVisible} animationType="slide">
         <Screen>
           <Button title="Close" onPress={() => setModalVisible(false)} />
@@ -58,7 +75,7 @@ export default function AppPicker({
             keyExtractor={(item) => item.value.toString()}
             numColumns={numberOfColumns}
             renderItem={({ item }) => (
-              // Render each item using the passed-in PickerItemComponent
+              // Render each item using the passed custom PickerItemComponent
               <PickerItemComponent
                 item={item}
                 label={item.label}

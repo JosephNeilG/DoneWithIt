@@ -1,7 +1,12 @@
 import { StyleSheet, View } from "react-native";
-import React from "react";
+
 import colors from "../config/colors";
 
+/**
+ * DOCU: This function renders a visual separator between items in a FlatList.
+ * This component can be used as the FlatList's prop ItemSeparatorComponent.
+ * @returns {JSX.Element} A thin horizontal line as a separator.
+ */
 export default function ListItemSeparator() {
   return <View style={styles.separator} />;
 }

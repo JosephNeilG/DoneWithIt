@@ -5,7 +5,7 @@ import { Form, FormField, FormPicker, SubmitButton } from "../components/forms";
 import Screen from "../components/Screen";
 import CategoryPickerItem from "../components/CategoryPickerItem";
 
-// Define validation rules for each form field
+/** DOCU:Define a validation schema using Yup. */
 const validationSchema = Yup.object().shape({
   title: Yup.string().required().min(1).label("Title"),
   price: Yup.number().required().min(1).max(10000).label("Price"),
@@ -13,6 +13,11 @@ const validationSchema = Yup.object().shape({
   category: Yup.object().nullable().required().label("Category"),
 });
 
+/**
+ * DOCU: This constant holds the list of product categories.
+ * Each category contains a label for display, a unique value identifier,
+ * a backgroun color for styling, and icon name used for the icon library.
+ */
 const categories = [
   {
     label: "Furniture",
@@ -70,6 +75,10 @@ const categories = [
   },
 ];
 
+/**
+ * DOCU: This function renders a form where users can create or edit product listing.
+ * The form captures input values and validated using Yup.
+ */
 export default function ListingEditScreen() {
   return (
     <Screen style={styles.container}>
@@ -81,14 +90,7 @@ export default function ListingEditScreen() {
           category: null,
         }}
         onSubmit={(values) => {
-          const finalValue = {
-            ...values,
-            category: {
-              label: values.category.label,
-              value: values.category.value,
-            },
-          };
-          console.log(finalValue);
+          console.log(values);
         }}
         validationSchema={validationSchema}
       >

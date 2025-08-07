@@ -1,4 +1,3 @@
-import React from "react";
 import { View, StyleSheet, Image, TouchableHighlight } from "react-native";
 import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -6,7 +5,17 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import Text from "./Text";
 import colors from "../config/colors";
 
-function ListItem({
+/**
+ * This function renders a list item component with optional image, subtitle, and icon.
+ * @param {string} title The main title text.
+ * @param {string} subTitle The subtitle text displayed below the title.
+ * @param {Object} [image] Optional image source.
+ * @param {React.ReactNode} [IconComponent] Opitonal custom icon component displayed on the left.
+ * @param {Function} onPress Function called when the list item is pressed.
+ * @param {Function} [renderRightActions] Optional function that returns swipeable right actions.
+ * @returns {JSX.Element} A list item component.
+ */
+export default function ListItem({
   title,
   subTitle,
   image,
@@ -65,5 +74,3 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
 });
-
-export default ListItem;

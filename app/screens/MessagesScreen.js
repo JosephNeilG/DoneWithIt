@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { FlatList } from "react-native";
 
 import Screen from "../components/Screen";
@@ -6,6 +6,7 @@ import ListItem from "../components/ListItem";
 import ListItemSeparator from "../components/ListItemSeparator";
 import ListItemDeleteAction from "../components/ListItemDeleteAction";
 
+/** DOCU: Array of messages used as a sample data. */
 const initialMessages = [
   {
     id: 1,
@@ -27,12 +28,21 @@ const initialMessages = [
   },
 ];
 
-function MessagesScreen(props) {
+/**
+ * DOCU: This function renders a list of messages using FlatList.
+ * The FlatList supports pull-to-refresh behavior, and each message item
+ * has swipe to delete functionality.
+ */
+export default function MessagesScreen() {
   const [messages, setMessages] = useState(initialMessages);
   const [refreshing, setRefreshing] = useState(false);
 
+  /**
+   * DOCU: Deletes a message from the list.
+   * @param {Object} message The message object to be deleted.
+   */
   const handleDelete = (message) => {
-    // Delete the message from messages array
+    // Creates a new array that excludes the message with the same id.
     const newMessages = messages.filter((m) => m.id !== message.id);
     setMessages(newMessages);
   };
@@ -68,7 +78,3 @@ function MessagesScreen(props) {
     </Screen>
   );
 }
-
-// const styles = StyleSheet.create({});
-
-export default MessagesScreen;

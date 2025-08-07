@@ -3,6 +3,7 @@ import Screen from "../components/Screen";
 import Card from "../components/Card";
 import colors from "../config/colors";
 
+/** Sample items to be rendered in the FlatList. */
 const listings = [
   {
     id: 1,
@@ -24,6 +25,10 @@ const listings = [
   },
 ];
 
+/**
+ * DOCU: This function renders the Listing Screen that displays a list of items for sale.
+ * Each item is shown using a Card component within a FlatList.
+ */
 export default function ListingsScreen() {
   return (
     <Screen style={styles.screen}>

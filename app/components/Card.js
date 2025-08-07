@@ -1,10 +1,16 @@
-import React from "react";
 import { View, StyleSheet, Image } from "react-native";
 
-import Text from "./Text";
 import colors from "../config/colors";
+import Text from "./Text";
 
-function Card({ title, subTitle, image }) {
+/**
+ * DOCU: This function renders a card with an image, title, and subtitle.
+ * @param {string} title The main title/ header.
+ * @param {string} subTitle The subtitle or price.
+ * @param {Object} image The image source object from require() or URI.
+ * @returns {JSX.Element} A styled card with image, title, and subtitle.
+ */
+export default function Card({ title, subTitle, image }) {
   return (
     <View style={styles.card}>
       <Image style={styles.image} source={image} />
@@ -38,5 +44,3 @@ const styles = StyleSheet.create({
     marginBottom: 7,
   },
 });
-
-export default Card;
