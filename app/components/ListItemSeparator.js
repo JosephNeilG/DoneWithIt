@@ -7,13 +7,13 @@ import colors from "../config/colors";
  * This component can be used as the FlatList's prop ItemSeparatorComponent.
  * @returns {JSX.Element} A thin horizontal line as a separator.
  */
-export default function ListItemSeparator() {
-  return <View style={styles.separator} />;
+export default function ListItemSeparator({ style }) {
+  return <View style={[styles.separator, style]} />;
 }
 
 const styles = StyleSheet.create({
   separator: {
-    width: "100%",
+    flex: 1,
     height: 1,
     backgroundColor: colors.light,
   },

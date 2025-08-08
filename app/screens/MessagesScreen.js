@@ -5,6 +5,8 @@ import Screen from "../components/Screen";
 import ListItem from "../components/ListItem";
 import ListItemSeparator from "../components/ListItemSeparator";
 import ListItemDeleteAction from "../components/ListItemDeleteAction";
+import Header from "../components/Header";
+import colors from "../config/colors";
 
 /** DOCU: Array of messages used as a sample data. */
 const initialMessages = [
@@ -12,17 +14,17 @@ const initialMessages = [
     id: 1,
     title: "Kyle De Jesus",
     description: "Magkano yan yah?",
-    image: require("../assets/joseph.jpg"),
+    image: require("../assets/cat.png"),
   },
   {
     id: 2,
     title: "Rod Alvin Cudiamat",
     description: "Free shipping idol?",
-    image: require("../assets/joseph.jpg"),
+    image: require("../assets/dog.png"),
   },
   {
     id: 3,
-    title: "Kahit Sino",
+    title: "Joseph Neil Gapuz",
     description: "Ewan qouh",
     image: require("../assets/joseph.jpg"),
   },
@@ -48,6 +50,12 @@ export default function MessagesScreen() {
   };
   return (
     <Screen>
+      <Header
+        title="Messages"
+        iconName="close"
+        iconSize={50}
+        iconColor={colors.dark}
+      />
       <FlatList
         data={messages}
         keyExtractor={(message) => message.id.toString()}
